@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { mailto } from './contact.js';
 
-const page = readFileSync(new URL('../../story.html', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
 
 test('every in-page link has a section to go to', () => {
   const missing = [...page.matchAll(/href="#([\w-]+)"/g)].map((m) => m[1]).filter((id) => !page.includes(`id="${id}"`));
