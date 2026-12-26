@@ -14,7 +14,7 @@ export function initScroll() {
   let lenis;
 
   mm.add(MOTION, () => {
-    lenis = new Lenis({ lerp: 0.12 });
+    lenis = new Lenis({ lerp: 0.085 });
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (t) => lenis.raf(t * 1000);
     gsap.ticker.add(tick);
@@ -46,12 +46,20 @@ export function initScroll() {
       hero.style.setProperty('--my', (e.clientY / innerHeight - 0.5).toFixed(3));
     };
     addEventListener('pointermove', point, { passive: true });
-    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=140%', pin: '.hero .pin', scrub: true } })
-      .to('.h-hi', { xPercent: -60, y: () => -innerHeight * 0.25, autoAlpha: 0, duration: 0.4 }, 0.05)
-      .to('.h-role', { scale: 1.6, y: () => innerHeight * 0.22, autoAlpha: 0, duration: 0.6 }, 0.1)
+    gsap.timeline({ scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=70%', pin: '.hero .pin', scrub: 1, anticipatePin: 1 } })
+      .to('.h-hi', { xPercent: -40, autoAlpha: 0, duration: 0.6 }, 0.1)
+      .to('.h-role', { scale: 1.25, y: () => -innerHeight * 0.15, autoAlpha: 0, duration: 0.7 }, 0.2)
       .to('.scroll-cue', { autoAlpha: 0, duration: 0.1 }, 0)
-      .to('.hero-still', { scale: 4, ease: 'power2.in', duration: 1 }, 0)
-      .to('.blackout', { opacity: 1, duration: 0.25 }, 0.75);
+      .to('.hero-still', { scale: 1.35, yPercent: 12, autoAlpha: 0.15, ease: 'power1.in', duration: 1 }, 0);
+
+    // the wall of work: the plane lies back, then stands up to face the reader
+    gsap.timeline({ scrollTrigger: { trigger: '.wall', start: 'top top', end: '+=130%', pin: true, scrub: 1, anticipatePin: 1 } })
+      .fromTo('.plane', { rotateX: 48, rotateZ: -14, scale: 1.25 }, { rotateX: 12, rotateZ: -4, scale: 1, ease: 'none' }, 0)
+      .fromTo('.col', { yPercent: (i) => (i % 2 ? -22 : 0) }, { yPercent: (i) => (i % 2 ? 0 : -22), ease: 'none' }, 0)
+      .from('.wall-words p', { autoAlpha: 0, y: 30, duration: 0.3 }, 0.3);
+
+    // 02: projects
+    showcase(wide);
 
     // the three facts drift past each other
     gsap.utils.toArray('.proof p').forEach((line, i) => gsap.fromTo(line, { xPercent: i % 2 ? -8 : 8 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.work', start: 'top bottom', end: 'top 20%', scrub: true } }));
@@ -72,9 +80,6 @@ export function initScroll() {
       ScrollTrigger.create({ trigger: '.craft', start: 'top top', end: '+=320%', pin: '.craft .pin', scrub: true, onUpdate: (self) => show(self.progress) });
     }
 
-    // 04
-    showcase(wide);
-
     // 05: the line being read lights up
     gsap.utils.toArray('.xp-list li').forEach((li) => ScrollTrigger.create({ trigger: li, start: 'top 62%', end: 'bottom 38%', toggleClass: { targets: li, className: 'on' } }));
 
@@ -82,7 +87,7 @@ export function initScroll() {
     if (wide) {
       const track = document.querySelector('.track');
       const distance = () => track.scrollWidth - innerWidth;
-      const slide = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top top', end: () => `+=${distance()}`, pin: '.journey .pin', scrub: true, invalidateOnRefresh: true } });
+      const slide = gsap.to(track, { x: () => -distance(), ease: 'none', scrollTrigger: { trigger: '.journey', start: 'top top', end: () => `+=${distance()}`, pin: '.journey .pin', scrub: 1, invalidateOnRefresh: true } });
       gsap.utils.toArray('.chapter').forEach((chapter) => {
         const across = { trigger: chapter, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true };
         gsap.fromTo(chapter.querySelector('.ghost'), { xPercent: 35 }, { xPercent: -35, ease: 'none', scrollTrigger: across });
@@ -94,9 +99,6 @@ export function initScroll() {
         gsap.fromTo(chapter.querySelector('.ghost'), { xPercent: 20 }, { xPercent: -20, ease: 'none', scrollTrigger: { trigger: chapter, scrub: true } });
       });
     }
-
-    // 06: the closing colour opens from the middle
-    gsap.fromTo('.contact', { clipPath: 'circle(12% at 50% 40%)' }, { clipPath: 'circle(130% at 50% 40%)', ease: 'none', scrollTrigger: { trigger: '.contact', start: 'top 90%', end: 'top 10%', scrub: true } });
 
     // headlines rise out of their own line
     gsap.utils.toArray('section:not(.hero) h2').forEach((h2) => {

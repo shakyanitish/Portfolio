@@ -21,5 +21,5 @@ const siblings = {
 export default defineConfig({
   base: './',
   plugins: [siblings],
-  build: { outDir: '../world', emptyOutDir: true, chunkSizeWarningLimit: 1500, rollupOptions: { input: ['story.html'] } },
+  build: { outDir: '../world', emptyOutDir: true, chunkSizeWarningLimit: 1500, rollupOptions: { input: ['story.html', 'projects.html'] } },
 });

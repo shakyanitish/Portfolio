@@ -1,0 +1,1 @@
+import"./main-BcH56yVc.js";var e=[...document.querySelectorAll(`[data-filter]`)];e.forEach(t=>t.addEventListener(`click`,()=>{e.forEach(e=>e.setAttribute(`aria-pressed`,e===t)),document.querySelectorAll(`[data-type]`).forEach(e=>{e.hidden=t.dataset.filter!==`all`&&e.dataset.type!==t.dataset.filter})}));
