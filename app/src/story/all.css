@@ -1,0 +1,23 @@
+:root{--ink:#221b13;--wine:#0a533f;--mist:#fdfaf3;--red:#0e6e55;--paper:#f7f2e9;--blush:#9ad3c1;--amber-soft:#f6e9d9;--emerald-soft:#e3efe8;--muted:#6e6457;--line:#e6dccb;--display:Anton,Impact,sans-serif;--edge:clamp(1.2rem,5vw,5rem);--max:82rem}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--paper);overflow-x:clip}
+body{font:400 clamp(1rem,1.15vw,1.18rem)/1.6 'Archivo Narrow',Arial,sans-serif;color:var(--ink);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+::selection{background:var(--red);color:var(--paper)}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.all{padding:3rem var(--edge) 5rem;max-width:var(--max);margin:0 auto}
+.all h1{font-size:clamp(3rem,8vw,7rem);color:var(--red)}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.75rem 0 2.5rem}
+.filters button{font:inherit;font-weight:700;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:3rem;padding:.35rem 1.2rem;cursor:pointer;transition:background-color .2s,color .2s}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:2.5rem 1.75rem}
+.grid li[hidden]{display:none}
+.shot{display:flex;flex-direction:column;aspect-ratio:16/10;overflow:hidden;background:var(--emerald-soft);border:1px solid var(--line);border-radius:.45rem;text-decoration:none}
+.shot::before{content:"\25CF \25CF \25CF   " attr(data-site);white-space:pre;flex:none;padding:.45rem .85rem;background:var(--ink);color:var(--blush);font-size:.78rem;letter-spacing:.02em}
+.shot img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;transition:object-position 1.2s ease}
+.shot:hover img,.shot:focus-visible img{object-position:bottom!important;transition:object-position 5.5s linear}
+.grid .shot{height:auto;aspect-ratio:4/3}
+.grid h2{font-size:1.7rem;margin-top:1rem}
+.grid p{color:var(--muted)}
