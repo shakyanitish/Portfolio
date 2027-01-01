@@ -47,9 +47,10 @@ img{max-width:100%;display:block}
 .hero-meta{position:absolute;font-size:clamp(9px,.9vw,11px);letter-spacing:.26em;text-transform:uppercase;line-height:1.6;color:rgba(244,241,234,.46)}
 .hero-meta .hm-name{display:block;text-transform:none;letter-spacing:.12em;color:rgba(244,241,234,.7)}
 .hm-tl{top:calc(var(--m) + 16px);left:calc(var(--m) + 20px)}
-.hero-github{pointer-events:auto;position:absolute;top:calc(var(--m) + 8px);right:calc(var(--m) + 12px);display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:#fff;color:#000;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
-.hero-github svg{width:18px;height:18px}
-.hero-github:hover{background:#f4f1ea;box-shadow:0 4px 16px rgba(0,0,0,.2);transform:translateY(-2px)}
+.hero-socials{pointer-events:auto;position:absolute;top:calc(var(--m) + 8px);right:calc(var(--m) + 12px);display:flex;align-items:center;gap:10px}
+.hero-social{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:#111;color:#f4f1ea;transition:background .2s ease,transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.hero-social svg{width:18px;height:18px}
+.hero-social:hover{background:#000;border-color:rgba(255,255,255,.28);box-shadow:0 4px 16px rgba(0,0,0,.28);transform:translateY(-2px)}
 .motion .hm-tl{translate:calc(var(--mx,0)*16px) calc(var(--my,0)*10px);transition:translate .35s ease-out}
 .motion .about-title{translate:calc(var(--mx,0)*-28px) calc(var(--my,0)*-18px);transition:translate .35s ease-out}
 .motion .about-body{translate:calc(var(--mx,0)*34px) calc(var(--my,0)*20px);transition:translate .35s ease-out}
