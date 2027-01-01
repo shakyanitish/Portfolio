@@ -70,8 +70,8 @@ export function initScroll(state, works) {
       scrollTrigger: { trigger: '.works', start: 'top bottom', end: 'top center', scrub: true },
     });
 
-    const about = { trigger: '.about', start: 'top 60%', end: 'top top', scrub: true };
-    gsap.to('.about', { opacity: 0, filter: 'blur(16px)', ease: 'none', scrollTrigger: about });
+    const about = { trigger: '.about', start: 'top 50%', end: 'top top', scrub: true };
+    gsap.to('.about', { opacity: 0, ease: 'none', scrollTrigger: about });
     gsap.to('.about-title', { y: -96, letterSpacing: '0.42em', ease: 'none', scrollTrigger: about });
     gsap.to('.about-body', { y: -52, ease: 'none', scrollTrigger: about });
 
