@@ -12,7 +12,7 @@ h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;lin
 .filters{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.75rem 0 2.5rem}
 .filters button{font:inherit;font-weight:700;background:none;border:2px solid var(--ink);color:var(--ink);border-radius:3rem;padding:.35rem 1.2rem;cursor:pointer;transition:background-color .2s,color .2s}
 .filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:2.5rem 1.75rem}
+.grid{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:2.5rem 1.75rem}
 .grid li[hidden]{display:none}
 .shot{display:flex;flex-direction:column;aspect-ratio:16/10;overflow:hidden;background:var(--emerald-soft);border:1px solid var(--line);border-radius:.45rem;text-decoration:none}
 .shot::before{content:"\25CF \25CF \25CF   " attr(data-site);white-space:pre;flex:none;padding:.45rem .85rem;background:var(--ink);color:var(--blush);font-size:.78rem;letter-spacing:.02em}

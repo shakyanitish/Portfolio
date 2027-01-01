@@ -6,7 +6,7 @@ import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger);
 const MOTION = '(prefers-reduced-motion: no-preference)';
-const WIDE = '(min-width: 641px)';
+const WIDE = '(min-width: 901px)';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const html = document.documentElement;
 
@@ -119,6 +119,7 @@ export function initScroll(state, works) {
       gsap.fromTo(cover, { xPercent: 12 }, {
         xPercent: -12,
         ease: 'none',
+        immediateRender: false,
         scrollTrigger: { trigger: cover, containerAnimation: slide, start: 'left right', end: 'right left', scrub: true },
       });
     });
