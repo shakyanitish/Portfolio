@@ -46,8 +46,8 @@ export const SECTIONS = [
     tagline: 'Stories, magazines, trusts and agencies',
     cover: './work/storiesofnepal.webp',
     items: [
-      { name: 'Stories of Nepal', slug: 'storiesofnepal', meta: 'storiesofnepal.com', link: 'https://www.storiesofnepal.com/', desc: 'Photo and story archive about people across Nepal.', tags: ['PHP', 'CMS'] },
       { name: 'Canvas Weekly', slug: 'canvasweekly', meta: 'canvasweekly.com', link: 'https://www.canvasweekly.com/', desc: 'Weekly magazine.', tags: ['PHP', 'MySQL'] },
+      { name: 'Stories of Nepal', slug: 'storiesofnepal', meta: 'storiesofnepal.com', link: 'https://www.storiesofnepal.com/', desc: 'Photo and story archive about people across Nepal.', tags: ['PHP', 'CMS'] },
       { name: 'Jayanti Memorial Trust', slug: 'jmt', meta: 'jmt.org.np', link: 'https://www.jmt.org.np/', desc: 'Trust helping cardiac patients across Nepal.', tags: ['PHP', 'CMS'] },
       { name: 'Longtail E-Media', slug: 'longtail', meta: 'longtail.info', link: 'https://www.longtail.info/', desc: 'Digital agency in Kathmandu.', tags: ['Laravel', 'API'] },
     ],
